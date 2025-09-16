@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package helloka;
+
+service HellokaService {
+  rpc GetHelloka (Empty) returns (HellokaResponse);
+  rpc StreamVideo (VideoRequest) returns (stream VideoChunk);
+}
+
+message Empty {}
+
+message HellokaResponse {
+  string message = 1;
+}
+
+message VideoRequest {
+  string video_name = 1;
+}
+
+message VideoChunk {
+  bytes data = 1;
+  int64 chunk_index = 2;
+  int64 total_chunks = 3;
+  bool is_last = 4;
+  string content_type = 5;
+}
